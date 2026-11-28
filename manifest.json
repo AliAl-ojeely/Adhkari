@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "أذكاري | Adhkari",
   "short_name": "Adhkari",
-  "version": "0.3.0",
-  "description": "Offline morning and evening adhkar with local audible reminders. Expanded review edition from Hisn al-Muslim.",
+  "version": "0.4.0",
+  "description": "Offline adhkar with sourced Quran and hadith references, narrated virtues, daily counters and audible reminders.",
   "minimum_chrome_version": "120",
   "action": {
     "default_title": "أذكاري — Adhkari",
@@ -30,5 +30,5 @@
     "notifications",
     "offscreen"
   ],
-  "version_name": "0.3.0-rc.1"
+  "version_name": "0.4.0-rc.1"
 }

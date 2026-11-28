@@ -1,19 +1,23 @@
-# Verification — Adhkari v0.3.0-rc.1
+# Verification report — Adhkari v0.4.0-rc.1
 
-## Executed in the preparation environment
+Date:2026-11-28. Baseline: supplied independent Adhkari v0.3.0-rc.1 source kit. This report covers the updated package, not a remote repository deployment.
 
-- Independent Node.js suite: **53/53 passed**, zero failures.
-- Node.js: v22.16.0.
-- Chromium: Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie).
-- Rendered the actual project's HTML/CSS/JavaScript with Playwright in Chromium. Extension APIs and audio are simulated; no live network was used.
-- Verified the three-tap sequence, completed counter, expanded Ayat al-Kursi card, and lack of horizontal overflow at the tested width.
-- The previous starter IDs/counts are retained; two new catalogue tests verify variants, repeat targets and source-number mapping. These tests do not authenticate hadith or certify Quran transcription.
+## Automated verification
 
-## Prior owner acceptance (Windows)
+- **65/65 Node tests passed**, with zero failures/skips. The suite includes the original counter, scheduling, worker, offline-audio and MV3 packaging coverage, plus evidence metadata, direct-source mapping, daily counter scope/migration, disclosure state, language switching and mouse-drag interaction.
+- **21/21 Python installer tests passed** in temporary filesystems. These exercise read-only check, all-or-nothing conflict preflight, CRLF-only equivalence, original-byte backups, idempotence/resume, rollback, symlink/ancestor refusal, and preservation of unrelated Git/install-guide files.
+- The actual generated preview JavaScript passed syntax checking and mock-runtime checks for reference rendering, counting, daily navigation and accurate simulated reminder feedback.
+- Runtime ZIP creation checks CRC, manifest-at-root, referenced popup/worker/icons and excludes tests/docs/development-only artwork. SHA-256 accompanies the archive.
+- Supplied icons and all three WAV cues remain identical to the previous source kit. No new permissions or remote dependencies were added.
 
-The owner reported all seven manual acceptance checks passed for this extension on v0.2.0. Those results are historical evidence, not a new native browser test in this environment.
+## What these results mean
 
-## Limitations / next gate
+The DOM harness executes the actual UI code with simulated Chrome APIs. It does not paint pixels, synthesize operating-system notifications, run a native extension service worker or measure real browser scrolling. Data tests verify intended references and counts in code; they are not an independent authentication of hadith.
 
-An attempt to load both unpacked extensions in this environment did not expose their service workers; installed-extension checks, real notification permission dialogs and physical audio output were therefore not re-tested here. Screenshots are real browser renderings with simulated extension APIs.
-- Expanded v0.3.0-rc.1 requires another manual acceptance run and independent review of the textual content.
+The local Chromium launcher points to a missing executable (`/usr/lib/chromium/chromium`). Consequently no new browser-rendered screenshot, actual mouse-wheel/keyboard layout check, native offscreen audio acceptance, or installed-extension acceptance is reported for this revision. The user's successful v0.2.0 acceptance remains historical evidence for that earlier version only.
+
+## Manual acceptance remaining
+
+Use [ACCEPTANCE.md](ACCEPTANCE.md) after Reload on the user's browser: long Quran cards and expanded source panels must remain reachable without a visible scrollbar, blank-area dragging must leave text selection intact, the daily count must survive reopening, and native reminder sound must be checked with the popup closed.
+
+Source review decisions, disagreement notes and links are documented in [CONTENT_REVIEW.md](CONTENT_REVIEW.md). This is a source-mapped review release, not a claim of unanimous scholarly grading.

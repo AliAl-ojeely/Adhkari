@@ -11,7 +11,7 @@ for (const name of ['Adhkari']) {
   test(`${name} is a loadable Manifest V3 folder with packaged icons`,()=>{
     const manifest=json(name,'manifest.json');
     assert.equal(manifest.manifest_version,3);
-    assert.equal(manifest.version,'0.3.0');
+    assert.equal(manifest.version,'0.4.0');
     assert.ok(existsSync(join(root,manifest.action.default_popup)));
     assert.ok(existsSync(join(root,manifest.background.service_worker)));
     for(const size of [16,32,48,128]) {
@@ -38,10 +38,10 @@ test('Adhkari cannot inject into web pages',()=>{
   assert.equal(m.optional_host_permissions,undefined);
   assert.equal(m.content_scripts,undefined);
 });
-test('Adhkari stores a documented limited source collection',()=>{
+test('Adhkari documents the reviewed source selection',()=>{
   const readme=read('Adhkari','README.md');
   assert.ok(readme.includes('Hisn al-Muslim'));
-  assert.ok(readme.includes('starter'));
+  assert.ok(readme.includes('CONTENT_REVIEW.md'));
 });
 
 for (const [name, pages] of [['Adhkari',['ui/popup.html','ui/reader.html']]]) {

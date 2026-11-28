@@ -7,13 +7,13 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="popup-page">
-  <div class="app-shell">
+  <div class="app-shell" id="reading-region" role="region" tabindex="0" aria-label="الأذكار، مرّر بالعجلة أو اسحب المساحة الفارغة" data-drag-scroll>
     <header class="masthead">
       <img class="brand-mark" src="../icons/icon128.png" width="44" height="44" alt="" aria-hidden="true" />
       <div class="brand-text"><strong id="brand-name">أذكاري</strong><span id="brand-subtitle">لحظات هادئة من الذكر</span></div>
       <button class="language-button" id="language-button" type="button" aria-label="Switch language">EN</button>
     </header>
-    <section class="hero" aria-label="Progress overview">
+    <section class="hero" aria-label="Progress overview" data-drag-scroll>
       <div class="hero-decoration" aria-hidden="true">۞</div>
       <h1 id="hero-title">أذكار الصباح</h1>
       <p id="hero-subtitle">ابدأ يومك بطمأنينة وذكر.</p>
@@ -23,11 +23,24 @@
     <nav class="period-tabs" aria-label="Remembrance period">
       <button id="tab-morning" class="period-tab selected" type="button">☀ <span id="tab-morning-text">الصباح</span></button>
       <button id="tab-evening" class="period-tab" type="button">☾ <span id="tab-evening-text">المساء</span></button>
+      <button id="tab-daily" class="period-tab" type="button">◷ <span id="tab-daily-text">اليوم</span></button>
     </nav>
-    <main class="dhikr-card">
-      <div class="item-head"><h2 id="item-title">دعاء الصباح</h2><span class="item-number" id="item-number">01 / 04</span></div>
+    <main class="dhikr-card" data-drag-scroll>
+      <div class="item-head">
+        <span class="sr-only" id="entry-picker-label">اختر الذكر</span>
+        <details id="entry-picker" class="entry-picker">
+          <summary id="entry-picker-summary" aria-labelledby="entry-picker-label item-title"><h2 id="item-title">دعاء الصباح</h2><span aria-hidden="true">⌄</span></summary>
+          <div id="entry-options" class="entry-options" role="group" aria-labelledby="entry-picker-label"></div>
+        </details>
+        <span class="item-number" id="item-number">01 / 04</span>
+      </div>
       <p class="dhikr-text" id="dhikr-text" lang="ar" dir="rtl">اللهم بك أصبحنا وبك أمسينا</p>
-      <div class="source-wrap"><a id="item-source" target="_blank" rel="noopener noreferrer" href="https://sunnah.com/hisn">حصن المسلم</a></div>
+      <p class="timing-note" id="item-timing"></p>
+      <details class="evidence" id="item-evidence">
+        <summary><span id="evidence-title">المصدر والفضل</span><span class="evidence-arrow" aria-hidden="true">＋</span></summary>
+        <div class="evidence-body" id="evidence-body"></div>
+        <div class="source-wrap"><a id="item-source" target="_blank" rel="noopener noreferrer" href="https://sunnah.com/hisn">حصن المسلم</a></div>
+      </details>
       <div class="counter-row">
         <button type="button" id="count-button" class="count-button" aria-describedby="counter-hint">
           <span class="counter-face"><strong id="counter-status" dir="ltr">٠ / ١</strong><span id="count-button-text">اضغط للعدّ</span></span>
@@ -52,7 +65,7 @@
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
       </div>
     </details>
-    <footer class="app-footer"><span id="pilot-note">مجموعة موسّعة · قيد المراجعة</span><span class="footer-dot" aria-hidden="true">✦</span></footer>
+    <footer class="app-footer"><span id="pilot-note">الأذكار مع مصادرها ودرجات أحاديثها</span><span class="footer-dot" aria-hidden="true">✦</span></footer>
   </div>
   <script type="module" src="app.js"></script>
 </body>

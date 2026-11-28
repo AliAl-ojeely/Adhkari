@@ -6,3 +6,4 @@ __pycache__/
 qa-output/
 dist/
 .extension-backups/
+.adhkari-backups/

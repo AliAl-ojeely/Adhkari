@@ -1,6 +1,6 @@
 import { dayKey, entriesFor, normalizeProgress } from './catalog.js';
 
-/** Pure, capped counter update. Morning/evening counts remain independent. */
+/** Pure, capped counter update. Period counts stay independent; daily goals have one map. */
 export function incrementRecitation(saved, section, entryId, today = dayKey()) {
   const entry = entriesFor(section).find(item => item.id === entryId);
   if (!entry) throw new Error('Unknown remembrance');

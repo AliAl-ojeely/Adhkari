@@ -1,328 +1,73 @@
-TAP version 13
-# Subtest: concurrent audio requests create one document and reuse the open one
-ok 1 - concurrent audio requests create one document and reuse the open one
-  ---
-  duration_ms: 6.575727
-  type: 'test'
-  ...
-# Subtest: the audio document is recreated after the browser closes it for silence
-ok 2 - the audio document is recreated after the browser closes it for silence
-  ---
-  duration_ms: 13.998723
-  type: 'test'
-  ...
-# Subtest: audio document creation failures do not poison later retries
-ok 3 - audio document creation failures do not poison later retries
-  ---
-  duration_ms: 11.264495
-  type: 'test'
-  ...
-# Subtest: playback failures are reported instead of claiming success
-ok 4 - playback failures are reported instead of claiming success
-  ---
-  duration_ms: 8.702651
-  type: 'test'
-  ...
-# Subtest: all three cues are distinct local mono PCM files with nonzero samples
-ok 5 - all three cues are distinct local mono PCM files with nonzero samples
-  ---
-  duration_ms: 11.568192
-  type: 'test'
-  ...
-# Subtest: offscreen plays the bundled reminder, validates sender, coalesces overlaps and reports blocking
-ok 6 - offscreen plays the bundled reminder, validates sender, coalesces overlaps and reports blocking
-  ---
-  duration_ms: 4.094071
-  type: 'test'
-  ...
-# Subtest: expanded set contains distinct sourced entries
-ok 7 - expanded set contains distinct sourced entries
-  ---
-  duration_ms: 2.937938
-  type: 'test'
-  ...
-# Subtest: group filtering includes shared adhkar only
-ok 8 - group filtering includes shared adhkar only
-  ---
-  duration_ms: 0.262938
-  type: 'test'
-  ...
-# Subtest: morning and evening starter data preserve verified repeat counts
-ok 9 - morning and evening starter data preserve verified repeat counts
-  ---
-  duration_ms: 0.267484
-  type: 'test'
-  ...
-# Subtest: progress resets each calendar day
-ok 10 - progress resets each calendar day
-  ---
-  duration_ms: 0.688434
-  type: 'test'
-  ...
-# Subtest: progress clamps invalid and oversized counts
-ok 11 - progress clamps invalid and oversized counts
-  ---
-  duration_ms: 0.304559
-  type: 'test'
-  ...
-# Subtest: completed items require the correct number of repetitions
-ok 12 - completed items require the correct number of repetitions
-  ---
-  duration_ms: 0.256858
-  type: 'test'
-  ...
-# Subtest: dayKey uses local calendar fields
-ok 13 - dayKey uses local calendar fields
-  ---
-  duration_ms: 0.589528
-  type: 'test'
-  ...
-# Subtest: new cards preserve period-specific variants and counts
-ok 14 - new cards preserve period-specific variants and counts
-  ---
-  duration_ms: 0.305139
-  type: 'test'
-  ...
-# Subtest: source links map to the displayed chapter entry and deferred entries are absent
-ok 15 - source links map to the displayed chapter entry and deferred entries are absent
-  ---
-  duration_ms: 0.606704
-  type: 'test'
-  ...
-# Subtest: three recitations produce tick, tick, completion once and stop at three
-ok 16 - three recitations produce tick, tick, completion once and stop at three
-  ---
-  duration_ms: 2.813775
-  type: 'test'
-  ...
-# Subtest: a once-only dhikr completes immediately without a tick sound
-ok 17 - a once-only dhikr completes immediately without a tick sound
-  ---
-  duration_ms: 0.134358
-  type: 'test'
-  ...
-# Subtest: one hundred repetitions keep each increment and finish on the last tap
-ok 18 - one hundred repetitions keep each increment and finish on the last tap
-  ---
-  duration_ms: 1.417729
-  type: 'test'
-  ...
-# Subtest: counter does not modify another period or the original stored object
-ok 19 - counter does not modify another period or the original stored object
-  ---
-  duration_ms: 0.791146
-  type: 'test'
-  ...
-# Subtest: midnight resets the persisted day before the next tap
-ok 20 - midnight resets the persisted day before the next tap
-  ---
-  duration_ms: 0.178222
-  type: 'test'
-  ...
-# Subtest: unknown identifiers and wrong periods cannot alter progress
-ok 21 - unknown identifiers and wrong periods cannot alter progress
-  ---
-  duration_ms: 0.274735
-  type: 'test'
-  ...
-# Subtest: Adhkari is a loadable Manifest V3 folder with packaged icons
-ok 22 - Adhkari is a loadable Manifest V3 folder with packaged icons
-  ---
-  duration_ms: 14.554351
-  type: 'test'
-  ...
-# Subtest: Adhkari has no externally loaded scripts or CDN dependencies
-ok 23 - Adhkari has no externally loaded scripts or CDN dependencies
-  ---
-  duration_ms: 0.546786
-  type: 'test'
-  ...
-# Subtest: Adhkari cannot inject into web pages
-ok 24 - Adhkari cannot inject into web pages
-  ---
-  duration_ms: 0.633523
-  type: 'test'
-  ...
-# Subtest: Adhkari stores a documented limited source collection
-ok 25 - Adhkari stores a documented limited source collection
-  ---
-  duration_ms: 0.153115
-  type: 'test'
-  ...
-# Subtest: Adhkari uses the supplied local icon in its UI and retains the source artwork
-ok 26 - Adhkari uses the supplied local icon in its UI and retains the source artwork
-  ---
-  duration_ms: 0.584882
-  type: 'test'
-  ...
-# Subtest: Adhkari notification references the updated packaged icon
-ok 27 - Adhkari notification references the updated packaged icon
-  ---
-  duration_ms: 0.178123
-  type: 'test'
-  ...
-# Subtest: defaults are safe and use local scheduled times
-ok 28 - defaults are safe and use local scheduled times
-  ---
-  duration_ms: 0.917341
-  type: 'test'
-  ...
-# Subtest: corrupt preference values are normalized
-ok 29 - corrupt preference values are normalized
-  ---
-  duration_ms: 22.69861
-  type: 'test'
-  ...
-# Subtest: valid user preferences are preserved
-ok 30 - valid user preferences are preserved
-  ---
-  duration_ms: 0.319581
-  type: 'test'
-  ...
-# Subtest: nextOccurrence schedules later today when possible
-ok 31 - nextOccurrence schedules later today when possible
-  ---
-  duration_ms: 0.433609
-  type: 'test'
-  ...
-# Subtest: nextOccurrence schedules tomorrow when the time has passed
-ok 32 - nextOccurrence schedules tomorrow when the time has passed
-  ---
-  duration_ms: 0.333872
-  type: 'test'
-  ...
-# Subtest: missed reminder recovery is limited to 90 minutes
-ok 33 - missed reminder recovery is limited to 90 minutes
-  ---
-  duration_ms: 0.124773
-  type: 'test'
-  ...
-# Subtest: sound defaults migrate older settings and volume clamps invalid values
-ok 34 - sound defaults migrate older settings and volume clamps invalid values
-  ---
-  duration_ms: 0.37393
-  type: 'test'
-  ...
-# Subtest: actual Adhkari numeric button counts 0/3 to 3/3, requests tick tick complete, and stays on the completed dhikr
-ok 35 - actual Adhkari numeric button counts 0/3 to 3/3, requests tick tick complete, and stays on the completed dhikr
-  ---
-  duration_ms: 58.17336
-  type: 'test'
-  ...
-# Subtest: actual Adhkari UI restores saved counts and keeps morning/evening independent
-ok 36 - actual Adhkari UI restores saved counts and keeps morning/evening independent
-  ---
-  duration_ms: 44.028036
-  type: 'test'
-  ...
-# Subtest: actual Adhkari mute setting preserves counting and Arabic/English switches preserve progress
-ok 37 - actual Adhkari mute setting preserves counting and Arabic/English switches preserve progress
-  ---
-  duration_ms: 35.230171
-  type: 'test'
-  ...
-# Subtest: actual Adhkari failures are visible without claiming a saved count or successful reminder audio
-ok 38 - actual Adhkari failures are visible without claiming a saved count or successful reminder audio
-  ---
-  duration_ms: 12.896058
-  type: 'test'
-  ...
-# Subtest: actual Adhkari reports playback rejection after saving the counter
-ok 39 - actual Adhkari reports playback rejection after saving the counter
-  ---
-  duration_ms: 13.156141
-  type: 'test'
-  ...
-# Subtest: worker schedules local reminders, sounds a closed-popup test and respects disabled snoozes
-ok 40 - worker schedules local reminders, sounds a closed-popup test and respects disabled snoozes
-  ---
-  duration_ms: 52.130848
-  type: 'test'
-  ...
-# Subtest: reminder audio still plays if OS notification creation rejects
-ok 41 - reminder audio still plays if OS notification creation rejects
-  ---
-  duration_ms: 8.276462
-  type: 'test'
-  ...
-# Subtest: audio failure preserves visual notification and is reported to the UI
-ok 42 - audio failure preserves visual notification and is reported to the UI
-  ---
-  duration_ms: 7.375726
-  type: 'test'
-  ...
-# Subtest: muted reminder setting or zero volume does not create an audio document
-ok 43 - muted reminder setting or zero volume does not create an audio document
-  ---
-  duration_ms: 6.772446
-  type: 'test'
-  ...
-# Subtest: simultaneous duplicate daily alarms produce only one sound and keep the other period schedule
-ok 44 - simultaneous duplicate daily alarms produce only one sound and keep the other period schedule
-  ---
-  duration_ms: 27.788828
-  type: 'test'
-  ...
-# Subtest: concurrent reader and popup increments serialize and never overcount
-ok 45 - concurrent reader and popup increments serialize and never overcount
-  ---
-  duration_ms: 7.661838
-  type: 'test'
-  ...
-# Subtest: malformed count messages fail without storing invalid entries
-ok 46 - malformed count messages fail without storing invalid entries
-  ---
-  duration_ms: 7.154259
-  type: 'test'
-  ...
-# Subtest: restart catches up a recent missed reminder with sound and schedules tomorrow
-ok 47 - restart catches up a recent missed reminder with sound and schedules tomorrow
-  ---
-  duration_ms: 10.652773
-  type: 'test'
-  ...
-# Subtest: cold worker startup restores a missing future alarm at its saved time
-ok 48 - cold worker startup restores a missing future alarm at its saved time
-  ---
-  duration_ms: 6.511422
-  type: 'test'
-  ...
-# Subtest: cold worker startup preserves an already queued overdue alarm exactly
-ok 49 - cold worker startup preserves an already queued overdue alarm exactly
-  ---
-  duration_ms: 2.201574
-  type: 'test'
-  ...
-# Subtest: cold worker catches up a lost recent alarm once, then deduplicates a late event
-ok 50 - cold worker catches up a lost recent alarm once, then deduplicates a late event
-  ---
-  duration_ms: 30.181985
-  type: 'test'
-  ...
-# Subtest: cold worker does not play a stale missing alarm outside the catchup window
-ok 51 - cold worker does not play a stale missing alarm outside the catchup window
-  ---
-  duration_ms: 8.306697
-  type: 'test'
-  ...
-# Subtest: concurrent settings patches preserve unrelated preferences and do not postpone alarms
-ok 52 - concurrent settings patches preserve unrelated preferences and do not postpone alarms
-  ---
-  duration_ms: 7.576632
-  type: 'test'
-  ...
-# Subtest: time and enabled patches update only the changed reminder period
-ok 53 - time and enabled patches update only the changed reminder period
-  ---
-  duration_ms: 5.835567
-  type: 'test'
-  ...
-1..53
-# tests 53
-# suites 0
-# pass 53
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 465.672366
+✔ concurrent audio requests create one document and reuse the open one (8.028164ms)
+✔ the audio document is recreated after the browser closes it for silence (12.113857ms)
+✔ audio document creation failures do not poison later retries (11.387064ms)
+✔ playback failures are reported instead of claiming success (6.357016ms)
+✔ all three cues are distinct local mono PCM files with nonzero samples (16.583648ms)
+✔ offscreen plays the bundled reminder, validates sender, coalesces overlaps and reports blocking (4.884622ms)
+✔ expanded set contains distinct sourced entries (2.395698ms)
+✔ group filtering includes shared adhkar only (0.478396ms)
+✔ morning and evening starter data preserve verified repeat counts (0.28425ms)
+✔ progress resets each calendar day (1.241013ms)
+✔ progress clamps invalid and oversized counts (0.442854ms)
+✔ completed items require the correct number of repetitions (0.546947ms)
+✔ dayKey uses local calendar fields (0.565385ms)
+✔ new cards preserve period-specific variants and counts (0.463214ms)
+✔ book reference links remain correct and general salawat cites its actual source (0.445568ms)
+✔ three recitations produce tick, tick, completion once and stop at three (2.037198ms)
+✔ a once-only dhikr completes immediately without a tick sound (0.197251ms)
+✔ one hundred repetitions keep each increment and finish on the last tap (2.088044ms)
+✔ counter does not modify another period or the original stored object (0.231262ms)
+✔ midnight resets the persisted day before the next tap (0.310198ms)
+✔ unknown identifiers and wrong periods cannot alter progress (0.343087ms)
+✔ every card supplies bilingual narrator, attributed grade, count, timing and benefit (2.188872ms)
+✔ daily goals never appear as independent morning or evening goals (0.563002ms)
+✔ legacy progress retains valid counts and moves completed Quran reading without summing periods (0.502472ms)
+✔ daily hundred survives period navigation, caps exactly and rejects incorrect sections (4.946434ms)
+✔ Quran locations, Fajr timing and bedtime-specific protection stay explicit (0.430375ms)
+✔ source-sensitive variants never blend counts, URLs or hadith wording (0.21687ms)
+✔ strict selection does not quietly reintroduce deferred timed reports (0.189771ms)
+✔ actual source panel renders cited hadith, narrator, grading and benefit in both UI languages (71.035801ms)
+✔ Quran cards expose their verse location and the matching source without inserting HTML (12.134498ms)
+✔ source details remain open while counting and translating, and close for a new card (25.112742ms)
+✔ daily navigation uses one persistent daily count and reminder tests always target a reminder period (53.082672ms)
+✔ mouse dragging scrolls blank space but leaves text and buttons available for normal interaction (7.621174ms)
+✔ Adhkari is a loadable Manifest V3 folder with packaged icons (1.30764ms)
+✔ Adhkari has no externally loaded scripts or CDN dependencies (0.356616ms)
+✔ Adhkari cannot inject into web pages (0.703239ms)
+✔ Adhkari documents the reviewed source selection (0.302757ms)
+✔ Adhkari uses the supplied local icon in its UI and retains the source artwork (0.635809ms)
+✔ Adhkari notification references the updated packaged icon (0.174738ms)
+✔ defaults are safe and use local scheduled times (1.623497ms)
+✔ corrupt preference values are normalized (1.536679ms)
+✔ valid user preferences are preserved (0.317789ms)
+✔ nextOccurrence schedules later today when possible (0.744199ms)
+✔ nextOccurrence schedules tomorrow when the time has passed (0.490805ms)
+✔ missed reminder recovery is limited to 90 minutes (0.279923ms)
+✔ sound defaults migrate older settings and volume clamps invalid values (0.31128ms)
+✔ actual Adhkari numeric button counts 0/3 to 3/3, requests tick tick complete, and stays on the completed dhikr (80.918645ms)
+✔ actual Adhkari UI restores saved counts and keeps morning/evening independent (43.13998ms)
+✔ actual Adhkari mute setting preserves counting and Arabic/English switches preserve progress (61.362678ms)
+✔ actual Adhkari failures are visible without claiming a saved count or successful reminder audio (14.857178ms)
+✔ actual Adhkari reports playback rejection after saving the counter (12.845958ms)
+✔ worker schedules local reminders, sounds a closed-popup test and respects disabled snoozes (31.36295ms)
+✔ reminder audio still plays if OS notification creation rejects (2.337632ms)
+✔ audio failure preserves visual notification and is reported to the UI (1.583438ms)
+✔ muted reminder setting or zero volume does not create an audio document (1.5981ms)
+✔ simultaneous duplicate daily alarms produce only one sound and keep the other period schedule (21.071785ms)
+✔ concurrent reader and popup increments serialize and never overcount (3.212163ms)
+✔ malformed count messages fail without storing invalid entries (1.456621ms)
+✔ restart catches up a recent missed reminder with sound and schedules tomorrow (5.125769ms)
+✔ cold worker startup restores a missing future alarm at its saved time (1.380138ms)
+✔ cold worker startup preserves an already queued overdue alarm exactly (1.087596ms)
+✔ cold worker catches up a lost recent alarm once, then deduplicates a late event (26.659961ms)
+✔ cold worker does not play a stale missing alarm outside the catchup window (2.209693ms)
+✔ concurrent settings patches preserve unrelated preferences and do not postpone alarms (1.66586ms)
+✔ time and enabled patches update only the changed reminder period (1.803503ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 65
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 466.040546

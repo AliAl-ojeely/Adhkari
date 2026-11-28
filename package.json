@@ -1,7 +1,7 @@
 {
   "name": "adhkari-extension",
   "private": true,
-  "version": "0.3.0-rc.1",
+  "version": "0.4.0-rc.1",
   "type": "module",
   "description": "Adhkari, a local-first browser extension",
   "scripts": {

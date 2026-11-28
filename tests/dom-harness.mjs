@@ -5,19 +5,26 @@ const VOID_TAGS=new Set(['area','base','br','col','embed','hr','img','input','li
 class Element {
   constructor(tagName,attributes={}) {
     this.tagName=tagName.toLowerCase();this.attributes={...attributes};this.children=[];this.parentElement=null;
-    this.textContent='';this.innerHTML='';this.value=attributes.value||'';this.checked='checked'in attributes;this.disabled='disabled'in attributes;
+    this._textContent='';this.innerHTML='';this.value=attributes.value||'';this.checked='checked'in attributes;this.disabled='disabled'in attributes;
     this.hidden='hidden'in attributes;this.dataset={};this.listeners=new Map();this.offsetWidth=120;
     this.style={setProperty(name,value){this[name]=value;},removeProperty(name){delete this[name];}};
     const classes=new Set((attributes.class||'').split(/\s+/).filter(Boolean));
+    Object.defineProperty(this,'className',{get:()=>[...classes].join(' '),set:value=>{classes.clear();String(value).split(/\s+/).filter(Boolean).forEach(name=>classes.add(name));this.attributes.class=String(value);}});
     this.classList={add:(...names)=>names.forEach(name=>classes.add(name)),remove:(...names)=>names.forEach(name=>classes.delete(name)),contains:name=>classes.has(name),toggle:(name,force)=>{
       const next=force===undefined?!classes.has(name):!!force;if(next)classes.add(name);else classes.delete(name);return next;
     }};
     for(const [key,value]of Object.entries(attributes)) if(key.startsWith('data-'))this.dataset[key.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase())]=value;
     for(const property of ['lang','dir'])Object.defineProperty(this,property,{get:()=>this.attributes[property],set:value=>{this.attributes[property]=String(value);}});
   }
-  append(child){child.parentElement=this;this.children.push(child);}
+  get textContent(){return this._textContent+this.children.map(child=>child.textContent).join('');}
+  set textContent(value){this._textContent=String(value??'');for(const child of this.children)child.parentElement=null;this.children=[];}
+  append(...children){for(const child of children){child.parentElement=this;this.children.push(child);}}
+  replaceChildren(...children){for(const child of this.children)child.parentElement=null;this.children=[];this._textContent='';this.append(...children);}
   setAttribute(name,value){this.attributes[name]=String(value);}
   getAttribute(name){return this.attributes[name]??null;}
+  hasAttribute(name){return name in this.attributes;}
+  removeAttribute(name){delete this.attributes[name];}
+  focus(){this.focused=true;}
   addEventListener(name,callback){const current=this.listeners.get(name)||[];current.push(callback);this.listeners.set(name,current);}
   all(){return [this,...this.children.flatMap(child=>child.all())];}
   matches(selector){
@@ -29,13 +36,13 @@ class Element {
   }
   querySelectorAll(selector){return this.all().slice(1).filter(element=>element.matches(selector));}
   querySelector(selector){return this.querySelectorAll(selector)[0]||null;}
-  async dispatch(name){
+  async dispatch(name,properties={}){
     const path=[];for(let node=this;node;node=node.parentElement)path.push(node);
     if(name==='click'&&path.some(node=>node.tagName==='button'&&node.disabled))return;
-    const event={target:this,currentTarget:this,type:name};
+    const event={target:this,currentTarget:this,type:name,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...properties};
     const pending=[];
     for(const node of path){event.currentTarget=node;for(const callback of node.listeners.get(name)||[])pending.push(callback(event));}
-    await Promise.all(pending);await settle();
+    await Promise.all(pending);await settle();return event;
   }
 }
 export async function settle(){await Promise.resolve();await new Promise(resolve=>setImmediate(resolve));await Promise.resolve();}
@@ -52,7 +59,7 @@ export function parseHtml(html){
     if(!VOID_TAGS.has(name)&&!text.endsWith('/>'))stack.push(element);
   }
   const root=container.querySelector('html');
-  const document={documentElement:root,body:container.querySelector('body'),hidden:false,getElementById:id=>container.all().find(element=>element.attributes.id===id)||null,querySelector:s=>container.querySelector(s),querySelectorAll:s=>container.querySelectorAll(s),addEventListener(){}};
+  const document={documentElement:root,scrollingElement:root,body:container.querySelector('body'),hidden:false,createElement:tag=>new Element(tag),getElementById:id=>container.all().find(element=>element.attributes.id===id)||null,querySelector:s=>container.querySelector(s),querySelectorAll:s=>container.querySelectorAll(s),addEventListener:(name,callback)=>container.addEventListener(name,callback),dispatch:(name,properties)=>container.dispatch(name,properties)};
   return document;
 }
 export async function executeUi({root,html,modules,chrome,search='',audioFailure=false}){
