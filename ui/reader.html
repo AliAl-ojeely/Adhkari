@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>أذكاري | Adhkari</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="reader-page">
+  <div class="app-shell">
+    <header class="masthead">
+      <img class="brand-mark" src="../icons/icon128.png" width="44" height="44" alt="" aria-hidden="true" />
+      <div class="brand-text"><strong id="brand-name">أذكاري</strong><span id="brand-subtitle">لحظات هادئة من الذكر</span></div>
+      <button class="language-button" id="language-button" type="button" aria-label="Switch language">EN</button>
+    </header>
+    <section class="hero" aria-label="Progress overview">
+      <div class="hero-decoration" aria-hidden="true">۞</div>
+      <h1 id="hero-title">أذكار الصباح</h1>
+      <p id="hero-subtitle">ابدأ يومك بطمأنينة وذكر.</p>
+      <div class="hero-footer"><span id="hero-progress">٠ من ٤ مكتملة</span><span class="hero-flower" aria-hidden="true">✺</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Completed adhkar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+    <nav class="period-tabs" aria-label="Remembrance period">
+      <button id="tab-morning" class="period-tab selected" type="button">☀ <span id="tab-morning-text">الصباح</span></button>
+      <button id="tab-evening" class="period-tab" type="button">☾ <span id="tab-evening-text">المساء</span></button>
+    </nav>
+    <main class="dhikr-card">
+      <div class="item-head"><h2 id="item-title">دعاء الصباح</h2><span class="item-number" id="item-number">01 / 04</span></div>
+      <p class="dhikr-text" id="dhikr-text" lang="ar" dir="rtl">اللهم بك أصبحنا وبك أمسينا</p>
+      <div class="source-wrap"><a id="item-source" target="_blank" rel="noopener noreferrer" href="https://sunnah.com/hisn">حصن المسلم</a></div>
+      <div class="counter-row">
+        <button type="button" id="count-button" class="count-button" aria-describedby="counter-hint">
+          <span class="counter-face"><strong id="counter-status" dir="ltr">٠ / ١</strong><span id="count-button-text">اضغط للعدّ</span></span>
+        </button>
+        <div class="counter-description"><strong id="counter-title" role="status" aria-live="polite">متبقٍ مرة واحدة</strong><span id="counter-hint">اضغط الرقم بعد كل قراءة.</span></div>
+      </div>
+      <div class="counter-feedback" id="counter-feedback" role="status" aria-live="polite"></div>
+      <div class="item-navigation"><button id="previous-button" type="button">→ <span id="previous-text">السابق</span></button><button id="next-button" type="button"><span id="next-text">التالي</span> ←</button></div>
+    </main>
+    <details class="preferences" id="preferences">
+      <summary><span id="settings-header">التذكير والصوت</span><span class="settings-arrow">⌄</span></summary>
+      <div class="settings-content">
+        <label class="setting-row"><span id="morning-enabled-label">تذكير الصباح</span><input id="morning-enabled" type="checkbox" checked /></label>
+        <label class="setting-row"><span id="morning-time-label">الوقت</span><input id="morning-time" type="time" value="07:00" /></label>
+        <label class="setting-row"><span id="evening-enabled-label">تذكير المساء</span><input id="evening-enabled" type="checkbox" checked /></label>
+        <label class="setting-row"><span id="evening-time-label">الوقت</span><input id="evening-time" type="time" value="18:00" /></label>
+        <label class="setting-row"><span id="count-sound-label">صوت العدّ والإكمال</span><input id="count-sound-enabled" type="checkbox" checked /></label>
+        <label class="setting-row"><span id="reminder-sound-label">صوت التذكير</span><input id="reminder-sound-enabled" type="checkbox" checked /></label>
+        <label class="setting-row volume-row"><span id="volume-label">مستوى الصوت</span><input id="sound-volume" type="range" min="0" max="100" value="70" /><output id="volume-value" for="sound-volume">70%</output></label>
+        <button class="test-button" type="button" id="test-button">اختبار الصوت والتذكير</button>
+        <p class="settings-note" id="settings-note">تظهر التذكيرات عندما يكون المتصفح ونظام الإشعارات متاحين.</p>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </details>
+    <footer class="app-footer"><span id="pilot-note">مجموعة موسّعة · قيد المراجعة</span><span class="footer-dot" aria-hidden="true">✦</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
