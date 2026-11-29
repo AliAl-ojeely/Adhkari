@@ -3,6 +3,18 @@
 <p align="center">أذكار بمصادر واضحة، وعدّاد هادئ، وتذكير مسموع.</p>
 <p align="center"><strong>v0.4.0-rc.1 · نسخة مراجعة موثقة · Documented review edition</strong></p>
 
+## الشفافية في التطوير
+
+**تم بناء هذه الإضافة بالكامل (100%) بواسطة الذكاء الاصطناعي باستخدام ChatGPT Plus.** الفكرة وتحديد المتطلبات وتوجيه الـPrompts واختيار التصميم واختبار الإضافة ونشرها هي مسؤوليتي بصفتي صاحب المشروع. لم أكتب الكود يدويًا؛ كان الهدف بناء أداة بسيطة وعملية من خلال التطوير الموجّه بالأوامر.
+
+هذا التوضيح يتعلق ببناء الإضافة، لا بمصدر الآيات والأحاديث. مراجع المحتوى موثقة بشكل مستقل، وتبقى المراجعة الشرعية النهائية مطلوبة.
+
+## AI-generated development
+
+**This extension was built entirely with AI (100% AI-generated implementation), using ChatGPT Plus.** I supplied the original idea, requirements, prompts, design direction, feedback, hands-on testing, and release management. I did not hand-code the extension. The purpose was to turn a simple idea into a practical tool through prompt-driven development.
+
+This disclosure concerns the software implementation, not the authorship of Quranic verses or hadith. Religious sources are documented separately, and final scholarly content review remains pending.
+
 ## ما الجديد؟
 
 افتح «المصدر والفضل» داخل كل بطاقة لرؤية موضع الآية، أو اسم كتاب الحديث ورقمه والصحابي الراوي، والحكم المنسوب إلى صاحبه، والفضل الوارد بحدوده، والعدد والوقت. الروابط تفتح أصل الرواية لمن يريد قراءة الإسناد والمتن كاملين. إذا لم تذكر الرواية ثوابًا خاصًا، يظهر معنى الدعاء دون اختراع ثواب له.
